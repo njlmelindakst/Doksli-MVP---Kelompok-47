@@ -38,40 +38,40 @@ export default async function Home({
     <main className="font-sans">
 
       {/* ── NAVBAR ── */}
-      <nav className="bg-[#1B2D5B] px-4 md:px-8 py-4 flex flex-wrap items-center justify-between sticky top-0 z-50 shadow-lg">
+      <nav className="bg-[#1B2D5B] px-4 md:px-8 py-4 flex items-center justify-between sticky top-0 z-50 shadow-lg">
 
   <div className="flex items-center gap-2">
     <Image src="/logo.png" alt="DOKSLI Logo" width={120} height={50} />
   </div>
 
-  <ul className="flex flex-wrap items-center justify-center gap-4 md:gap-8 text-white text-sm font-medium mt-3 md:mt-0 w-full md:w-auto">
+  {/* Desktop Menu */}
+  <ul className="hidden md:flex items-center gap-8 text-white text-sm font-medium">
     <li>
-      <Link href="#" className="hover:text-yellow-300 transition-colors">
-        Home
-      </Link>
+      <Link href="#">Home</Link>
     </li>
 
     <li>
-      <Link href="#about" className="hover:text-yellow-300 transition-colors">
-        About
-      </Link>
+      <Link href="#about">About</Link>
     </li>
 
     <li>
       <Link
         href="/upload"
-        className="bg-yellow-400 text-[#1B2D5B] px-4 py-1.5 rounded-full font-bold hover:bg-yellow-300 active:scale-95 active:bg-yellow-500 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-yellow-300"
+        className="bg-yellow-400 text-[#1B2D5B] px-4 py-1.5 rounded-full font-bold"
       >
         Upload
       </Link>
     </li>
 
     <li>
-      <Link href="#contact" className="hover:text-yellow-300 transition-colors">
-        Contact
-      </Link>
+      <Link href="#contact">Contact</Link>
     </li>
   </ul>
+
+  {/* Mobile Button */}
+  <button className="md:hidden text-white text-3xl">
+    ☰
+  </button>
 
 </nav>
 
