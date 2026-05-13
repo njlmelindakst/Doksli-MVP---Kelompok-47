@@ -38,17 +38,42 @@ export default async function Home({
     <main className="font-sans">
 
       {/* ── NAVBAR ── */}
-      <nav className="bg-[#1B2D5B] px-8 py-4 flex items-center justify-between sticky top-0 z-50 shadow-lg">
-        <div className="flex items-center gap-2">
-          <Image src="/logo.png" alt="DOKSLI Logo" width={120} height={50} />
-        </div>
-        <ul className="hidden md:flex items-center gap-8 text-white text-sm font-medium">
-          <li><Link href="#" className="hover:text-yellow-300 transition-colors">Home</Link></li>
-          <li><Link href="#about" className="hover:text-yellow-300 transition-colors">About</Link></li>
-          <li><Link href="/upload" className="bg-yellow-400 text-[#1B2D5B] px-4 py-1.5 rounded-full font-bold hover:bg-yellow-300 active:scale-95 active:bg-yellow-500 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-yellow-300">Upload</Link></li>
-          <li><Link href="#contact" className="hover:text-yellow-300 transition-colors">Contact</Link></li>
-        </ul>
-      </nav>
+      <nav className="bg-[#1B2D5B] px-4 md:px-8 py-4 flex flex-wrap items-center justify-between sticky top-0 z-50 shadow-lg">
+
+  <div className="flex items-center gap-2">
+    <Image src="/logo.png" alt="DOKSLI Logo" width={120} height={50} />
+  </div>
+
+  <ul className="flex flex-wrap items-center justify-center gap-4 md:gap-8 text-white text-sm font-medium mt-3 md:mt-0 w-full md:w-auto">
+    <li>
+      <Link href="#" className="hover:text-yellow-300 transition-colors">
+        Home
+      </Link>
+    </li>
+
+    <li>
+      <Link href="#about" className="hover:text-yellow-300 transition-colors">
+        About
+      </Link>
+    </li>
+
+    <li>
+      <Link
+        href="/upload"
+        className="bg-yellow-400 text-[#1B2D5B] px-4 py-1.5 rounded-full font-bold hover:bg-yellow-300 active:scale-95 active:bg-yellow-500 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-yellow-300"
+      >
+        Upload
+      </Link>
+    </li>
+
+    <li>
+      <Link href="#contact" className="hover:text-yellow-300 transition-colors">
+        Contact
+      </Link>
+    </li>
+  </ul>
+
+</nav>
 
       {/* ── HERO ── */}
       <section
@@ -231,33 +256,138 @@ type Document = { title: string; institution: string; status: string };
 function PhoneMockup({ documents }: { documents: Document[] }) {
   const preview = documents.slice(0, 3);
   return (
-    <div className="relative w-56 h-auto">
-      <svg width="220" height="420" viewBox="0 0 220 420" fill="none">
-        <rect x="10" y="5" width="200" height="410" rx="28" fill="#e2e8f0" stroke="#cbd5e1" strokeWidth="2"/>
-        <rect x="18" y="18" width="184" height="384" rx="22" fill="white"/>
-        <rect x="18" y="18" width="184" height="36" rx="22" fill="#1B2D5B"/>
-        <text x="34" y="40" fill="white" fontSize="10" fontFamily="sans-serif" fontWeight="600">DOKSLI</text>
-        <rect x="25" y="56" width="170" height="18" rx="4" fill="#f1f5f9"/>
-        <text x="60" y="68" fill="#94a3b8" fontSize="8" fontFamily="sans-serif">www.doksli.com</text>
-        <rect x="34" y="84" width="52" height="44" rx="6" fill="#3B82F6"/>
-        <rect x="100" y="84" width="52" height="44" rx="6" fill="#1B2D5B"/>
-        <path d="M115 106l6 6 14-12" stroke="white" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
-        <rect x="25" y="140" width="170" height="22" rx="4" fill="#DBEAFE"/>
-        <text x="40" y="155" fill="#1B2D5B" fontSize="9" fontFamily="sans-serif" fontWeight="700">Dokumen Terbaru</text>
-        {preview.map((doc, i) => (
-          <g key={i}>
-            <rect x="25" y={170 + i * 54} width="170" height="46" rx="6" fill="#f8fafc"/>
-            <rect x="33" y={178 + i * 54} width="28" height="28" rx="4" fill="#DBEAFE"/>
-            <text x="70" y={191 + i * 54} fill="#1B2D5B" fontSize="8" fontFamily="sans-serif" fontWeight="700">
-              {doc.title.length > 18 ? doc.title.slice(0, 18) + "…" : doc.title}
-            </text>
-            <text x="70" y={204 + i * 54} fill="#64748b" fontSize="7" fontFamily="sans-serif">
-              {doc.institution.length > 22 ? doc.institution.slice(0, 22) + "…" : doc.institution}
-            </text>
-            <circle cx="178" cy={191 + i * 54} r="7" fill={doc.status === "verified" ? "#22c55e" : "#f59e0b"}/>
-          </g>
-        ))}
-      </svg>
+  <div className="relative w-[260px] md:w-[300px] drop-shadow-2xl">
+      <div className="bg-[#E5E7EB] rounded-[45px] p-3 border-[6px] border-slate-300 shadow-2xl">
+
+        {/* Screen */}
+        <div className="bg-white rounded-[35px] overflow-hidden min-h-[580px] flex flex-col">
+
+          {/* Top Bar */}
+          <div className="bg-[#1B2D5B] px-5 py-5">
+            <h1 className="text-white font-extrabold text-xl">
+              DOKSLI
+            </h1>
+          </div>
+
+          {/* Search */}
+          <div className="px-4 pt-4">
+            <div className="bg-gray-100 rounded-xl text-center text-xs text-gray-400 py-2">
+              www.doksli.com
+            </div>
+          </div>
+
+          {/* Menu */}
+          <div className="flex gap-4 px-4 mt-5">
+            <div className="flex-1 bg-blue-500 rounded-2xl p-4 flex flex-col items-center justify-center shadow-lg">
+              <div className="text-white text-3xl">☁️</div>
+              <p className="text-white text-sm font-semibold mt-2">
+                Upload
+              </p>
+            </div>
+
+            <div className="flex-1 bg-[#1B2D5B] rounded-2xl p-4 flex flex-col items-center justify-center shadow-lg">
+              <div className="text-white text-3xl">✔</div>
+              <p className="text-white text-sm font-semibold mt-2">
+                Verifikasi
+              </p>
+            </div>
+          </div>
+
+          {/* Header */}
+          <div className="mx-4 mt-5 bg-blue-100 rounded-xl px-4 py-3">
+            <h2 className="text-[#1B2D5B] font-bold">
+              Dokumen Terbaru
+            </h2>
+          </div>
+
+          {/* Document List */}
+          <div className="px-4 mt-4 space-y-4 flex-1">
+
+            {/* Card 1 */}
+            <div className="bg-white border border-gray-100 rounded-2xl p-3 shadow-md flex items-center gap-3">
+              <div className="w-12 h-12 bg-red-500 rounded-xl flex items-center justify-center text-white font-bold">
+                PDF
+              </div>
+
+              <div className="flex-1">
+                <h3 className="text-sm font-bold text-[#1B2D5B]">
+                  CV_Magang.pdf
+                </h3>
+
+                <p className="text-xs text-gray-500">
+                  Universitas Indonesia
+                </p>
+
+                <span className="inline-block mt-1 text-[10px] bg-green-100 text-green-700 px-2 py-1 rounded-full">
+                  ✔ Terverifikasi
+                </span>
+              </div>
+            </div>
+
+            {/* Card 2 */}
+            <div className="bg-white border border-gray-100 rounded-2xl p-3 shadow-md flex items-center gap-3">
+              <div className="w-12 h-12 bg-yellow-400 rounded-xl flex items-center justify-center text-white font-bold">
+                PDF
+              </div>
+
+              <div className="flex-1">
+                <h3 className="text-sm font-bold text-[#1B2D5B]">
+                  Proposal_UIUX.pdf
+                </h3>
+
+                <p className="text-xs text-gray-500">
+                  Institut Teknologi Bandung
+                </p>
+
+                <span className="inline-block mt-1 text-[10px] bg-green-100 text-green-700 px-2 py-1 rounded-full">
+                  ✔ Terverifikasi
+                </span>
+              </div>
+            </div>
+
+            {/* Card 3 */}
+            <div className="bg-white border border-gray-100 rounded-2xl p-3 shadow-md flex items-center gap-3">
+              <div className="w-12 h-12 bg-blue-500 rounded-xl flex items-center justify-center text-white font-bold">
+                PDF
+              </div>
+
+              <div className="flex-1">
+                <h3 className="text-sm font-bold text-[#1B2D5B]">
+                  Sertifikat.pdf
+                </h3>
+
+                <p className="text-xs text-gray-500">
+                  Dicoding Academy
+                </p>
+
+                <span className="inline-block mt-1 text-[10px] bg-green-100 text-green-700 px-2 py-1 rounded-full">
+                  ✔ Terverifikasi
+                </span>
+              </div>
+            </div>
+
+          </div>
+
+          {/* Bottom Nav */}
+          <div className="border-t bg-white px-6 py-3 flex justify-between text-xs text-gray-500">
+            <div className="flex flex-col items-center">
+              <span>🏠</span>
+              <span>Home</span>
+            </div>
+
+            <div className="flex flex-col items-center">
+              <span>📄</span>
+              <span>Dokumen</span>
+            </div>
+
+            <div className="flex flex-col items-center">
+              <span>👤</span>
+              <span>Akun</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
     </div>
   );
 }
